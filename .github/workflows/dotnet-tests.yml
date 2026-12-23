@@ -24,9 +24,15 @@ jobs:
       - name: Run NUnit Selenium Suite
         run: dotnet test --configuration Release --logger "trx;LogFileName=nunit-results.trx"
 
+      - name: Convert TRX to HTML Report
+        if: always()
+        run: |
+          dotnet tool install -g trx2html
+          trx2html $(find . -name "nunit-results.trx")
+
       - name: Upload Test Report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: nunit-test-report
-          path: "**/TestResults/*.trx"
+          path: "**/TestResults/*.html"
