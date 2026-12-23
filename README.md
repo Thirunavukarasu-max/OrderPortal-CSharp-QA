@@ -1,3 +1,4 @@
+[![OrderPortal C# QA CI](https://github.com/Thirunavukarasu-max/OrderPortal-CSharp-QA/actions/workflows/dotnet-tests.yml/badge.svg)](https://github.com/Thirunavukarasu-max/OrderPortal-CSharp-QA/actions/workflows/dotnet-tests.yml)
 # Order Portal UI Automation
 
 A self-contained .NET 10 UI automation sample using Selenium WebDriver 4, NUnit, and the Page Object Model. The test target is the local e-commerce portal in `TestApp/`; no external application or network access is needed while tests run.
