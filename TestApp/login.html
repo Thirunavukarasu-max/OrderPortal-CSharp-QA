@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Portal | Sign in</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="panel login-panel">
+    <p class="eyebrow">NORTHSTAR COMMERCE</p>
+    <h1>Order Portal</h1>
+    <p class="muted">Sign in to browse products and place an order.</p>
+    <form id="login-form" novalidate>
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password">
+      <p class="error" id="login-error" role="alert" hidden></p>
+      <button id="login-button" type="submit">Sign in</button>
+    </form>
+    <p class="hint">Demo account: standard_user / secret_sauce</p>
+  </main>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+      const error = document.getElementById("login-error");
+
+      if (!username) {
+        error.textContent = "Username is required.";
+        error.hidden = false;
+      } else if (!password) {
+        error.textContent = "Password is required.";
+        error.hidden = false;
+      } else if (username !== "standard_user" || password !== "secret_sauce") {
+        error.textContent = "Invalid username or password.";
+        error.hidden = false;
+      } else {
+        window.location.href = "inventory.html";
+      }
+    });
+  </script>
+</body>
+</html>

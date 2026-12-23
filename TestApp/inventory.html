@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Portal | Inventory</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="inventory.html">NORTHSTAR <span>ORDER PORTAL</span></a>
+    <button id="cart-button" class="cart-button" type="button">Cart <span id="cart-count">0</span></button>
+  </header>
+  <main class="content">
+    <section class="intro">
+      <p class="eyebrow">PRODUCT CATALOG</p>
+      <h1>Find what you need.</h1>
+      <p class="muted">Search our everyday essentials and add them to your order.</p>
+      <label class="sr-only" for="product-search">Search products</label>
+      <input id="product-search" class="search" type="search" placeholder="Search products...">
+    </section>
+    <section id="product-list" class="product-grid" aria-label="Products">
+      <article class="product-card" data-name="Coffee Maker">
+        <div class="product-art coffee" aria-hidden="true">01</div>
+        <p class="eyebrow">KITCHEN</p><h2 class="product-name">Coffee Maker</h2>
+        <p class="muted">A reliable start to your morning.</p><p class="price">$49.00</p>
+        <button class="add-to-cart" type="button">Add to cart</button>
+      </article>
+      <article class="product-card" data-name="Desk Lamp">
+        <div class="product-art lamp" aria-hidden="true">02</div>
+        <p class="eyebrow">HOME OFFICE</p><h2 class="product-name">Desk Lamp</h2>
+        <p class="muted">Focused light for long workdays.</p><p class="price">$32.00</p>
+        <button class="add-to-cart" type="button">Add to cart</button>
+      </article>
+      <article class="product-card" data-name="Travel Backpack">
+        <div class="product-art backpack" aria-hidden="true">03</div>
+        <p class="eyebrow">TRAVEL</p><h2 class="product-name">Travel Backpack</h2>
+        <p class="muted">Room for the essentials, wherever you go.</p><p class="price">$68.00</p>
+        <button class="add-to-cart" type="button">Add to cart</button>
+      </article>
+      <article class="product-card" data-name="Water Bottle">
+        <div class="product-art bottle" aria-hidden="true">04</div>
+        <p class="eyebrow">OUTDOORS</p><h2 class="product-name">Water Bottle</h2>
+        <p class="muted">Reusable hydration for every day.</p><p class="price">$18.00</p>
+        <button class="add-to-cart" type="button">Add to cart</button>
+      </article>
+    </section>
+    <section id="checkout-form" class="panel checkout" hidden>
+      <h2>Checkout</h2>
+      <p class="muted">Enter your details to place this order.</p>
+      <form id="order-form" novalidate>
+        <label for="customer-name">Full name</label>
+        <input id="customer-name" name="customer-name" autocomplete="name">
+        <label for="customer-email">Email address</label>
+        <input id="customer-email" name="customer-email" autocomplete="email">
+        <p id="checkout-error" class="error" role="alert" hidden></p>
+        <p id="order-confirmation" class="success" role="status" hidden></p>
+        <button id="place-order" type="submit">Place order</button>
+      </form>
+    </section>
+  </main>
+  <script>
+    let cartCount = 0;
+    const count = document.getElementById("cart-count");
+    const error = document.getElementById("checkout-error");
+
+    document.getElementById("product-search").addEventListener("input", event => {
+      const query = event.target.value.trim().toLowerCase();
+      document.querySelectorAll(".product-card").forEach(card => {
+        card.hidden = !card.dataset.name.toLowerCase().includes(query);
+      });
+    });
+
+    document.querySelectorAll(".add-to-cart").forEach(button => {
+      button.addEventListener("click", () => {
+        cartCount += 1;
+        count.textContent = String(cartCount);
+      });
+    });
+
+    document.getElementById("cart-button").addEventListener("click", () => {
+      document.getElementById("checkout-form").hidden = false;
+      document.getElementById("customer-name").focus();
+    });
+
+    document.getElementById("order-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const name = document.getElementById("customer-name").value.trim();
+      const email = document.getElementById("customer-email").value.trim();
+      const confirmation = document.getElementById("order-confirmation");
+      confirmation.hidden = true;
+
+      if (cartCount < 1) {
+        error.textContent = "Add at least one item to your cart.";
+      } else if (!name) {
+        error.textContent = "Name is required.";
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        error.textContent = "A valid email address is required.";
+      } else {
+        error.hidden = true;
+        confirmation.textContent = "Order placed successfully.";
+        confirmation.hidden = false;
+        return;
+      }
+
+      error.hidden = false;
+    });
+  </script>
+</body>
+</html>
